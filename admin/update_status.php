@@ -1,0 +1,14 @@
+<?php
+session_start();
+
+include '../includes/db.php';
+
+$order_id = $_POST['order_id'];
+$status = $_POST['status'];
+
+mysqli_query($conn,
+"UPDATE orders SET status='$status' WHERE id='$order_id'");
+
+header("Location: dashboard.php");
+exit();
+?>
